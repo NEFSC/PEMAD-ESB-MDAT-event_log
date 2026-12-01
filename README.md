@@ -40,9 +40,7 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
           for f in sfls:
               print(f'Concatenating: {f}')
               flw.write(f.read_text())
-      ```
-
-      
+      ```   
 - Python
   - TBD
 - Matlab
@@ -50,6 +48,6 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
 - R
   - TBD
 
-After you have the raw GPS data, you may want to cull the number of data points. 
+After you have the full set of GPS data, you may want to cull the number of data points. 
 
 ## Audit an Event Log
