@@ -16,7 +16,7 @@ The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echovie
   - If Echoview is used as standard software to post-process active acoustic data, then it is a convenient way to extract GPS data. In our case, we use the scripting capability (using Python programs) of Echoview to extract GPS data from multiple files.
     - Create an EV file
       - Typically you would have created EV files as a normal step in your post-processing pipeline. If you haven't created on yet, you can open Echoview, add files, and save a temporary EV file.
-    - Edit the Python program "EvCOM_ExportGPS.py" to modify the parameter values
+    - Edit the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) to modify the parameter values
       - "svechogram" is the echogram variable from which to get the GPS data
       - "fnext" is the file name extension for the output file
       - "fnpre" is the file name prefix for the output file
