@@ -14,6 +14,18 @@ Depending on the survey, GPS data can be recorded by GPS receivers directly or f
 The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echoview software.
 - Echoview
   - If Echoview is used as standard software to post-process active acoustic data, then it is a convenient way to extract GPS data. In our case, we use the scripting capability (using Python programs) of Echoview to extract GPS data from multiple files.
+    - Create an EV file
+      - Typically you would have created EV files as a normal step in your post-processing pipeline. If you haven't created on yet, you can open Echoview, add files, and save a temporary EV file.
+    - Edit the Python program "EvCOM_ExportGPS.py" to modify the parameter values
+      - "svechogram" is the echogram variable from which to get the GPS data
+      - "fnext" is the file name extension for the output file
+      - "fnpre" is the file name prefix for the output file
+      - "odname" is the output directory name. **It is hard coded to be a sub-folder/directory relative to the EV files!**
+      - TBD - allow for different directory
+    - Run the Python program "EvCOM_ExportGPS.py"
+      - This program instantiates Echoview's COM scripting (you will see Echoview open), opens a dialog box to select EV files, and extracts the GPS data from the selected variable.
+      - **You must have the scripting module licensed and available**
+      - Be careful about selecting the GPS variable. The EK80 can record GPS data at the native GPS output, which can be 10s of Hz. Depending on your needs, selecting GPS at the transmission rate (i.e., ping rate) is usually sufficient.
 - Python
   - TBD
 - Matlab
