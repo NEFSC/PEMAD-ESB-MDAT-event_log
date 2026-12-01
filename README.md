@@ -11,7 +11,7 @@ There can be a number of ways of creating an event log from scratch. Here we doc
 #### Derive from GPS Data
 Depending on the survey, GPS data can be recorded by GPS receivers directly or from instruments that incorporate the data into the instruments' data stream. During active acoustic surveys, the echosounder EK80 records GPS data, typically at the rate of one reading per transmission (i.e., "ping"). These data are often extracted during normal data processing, so the "EK80 Data" section describes how to create the event log from EK80 data.
 #### EK80 Data
-The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echoview software.
+The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or R software.
 - Echoview
   - If Echoview is used as standard software to post-process active acoustic data, then it is a convenient way to extract GPS data. In our case, we use the scripting capability (using Python programs) of Echoview to extract GPS data from multiple files.
     - Create an EV file
@@ -25,13 +25,31 @@ The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echovie
     - Run the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) (you must have [EvCOM.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM.py) available as it has the utility functions)
       - This program instantiates Echoview's COM scripting (you will see Echoview open), opens a dialog box to select EV files, and extracts the GPS data from the selected variable.
       - **You must have the scripting module licensed and available**
+      - This program outputs comma-separated-variable (.csv) format files.
       - Be careful about selecting the GPS variable. The EK80 can record GPS data at the native GPS output, which can be 10s of Hz. Depending on your needs, selecting GPS at the transmission rate (i.e., ping rate) is usually sufficient.
+    - Because the output is organized by EV files, you will need to concatenate the GPS files. This can be done many different ways, but here is some example code:
+      ```python
+      from pathlib import Path
+
+      # input data directory
+      ddir = Path('/home/user/GPS_data_directory')
+      # output data file name with path
+      outfn = ddir / Path('cat_file.csv')
+      with outfn.open('a') as flw:
+          sfls = sorted(ddir.glob('*.csv'))
+          for f in sfls:
+              print(f'Concatenating: {f}')
+              flw.write(f.read_text())
+      ```
+
+      
 - Python
   - TBD
 - Matlab
   - TBD
 - R
   - TBD
+
 After you have the raw GPS data, you may want to cull the number of data points. 
 
 ## Audit an Event Log
