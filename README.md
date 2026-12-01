@@ -22,7 +22,7 @@ The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echovie
       - "fnpre" is the file name prefix for the output file
       - "odname" is the output directory name. **It is hard coded to be a sub-folder/directory relative to the EV files!**
       - TBD - allow for different directory
-    - Run the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) (you must have [EvCOM.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM.py) loaded)
+    - Run the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) (you must have [EvCOM.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM.py) available as it has the utility functions)
       - This program instantiates Echoview's COM scripting (you will see Echoview open), opens a dialog box to select EV files, and extracts the GPS data from the selected variable.
       - **You must have the scripting module licensed and available**
       - Be careful about selecting the GPS variable. The EK80 can record GPS data at the native GPS output, which can be 10s of Hz. Depending on your needs, selecting GPS at the transmission rate (i.e., ping rate) is usually sufficient.
@@ -32,5 +32,6 @@ The GPS data can be extracted from EK80 data using Python, Matlab, R, or Echovie
   - TBD
 - R
   - TBD
+After you have the raw GPS data, you may want to cull the number of data points. 
 
 ## Audit an Event Log
