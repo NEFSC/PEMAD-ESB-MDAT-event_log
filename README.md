@@ -48,6 +48,7 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
 - R
   - TBD
 
-After you have the full set of GPS data, you may want to cull the number of data points. 
+#### Set Time Interval
+After you have the full set of GPS data, you may want to cull the number of data points because the file is too large or you would like to specify a time interval. The Python program [Cull-GPS-Lines.py](https://github.com/jmjech/event_log/blob/main/src/Cull-GPS-Lines.py) is an example of an program that will select GPS data based on a time interval. It is hard coded for the Echoview GPS output and you need to modify the variable "tint" for your time interval.
 
 ## Audit an Event Log
