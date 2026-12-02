@@ -3,3 +3,6 @@
 #### echoview_output_GPS.csv
 Example output from a GPS export using Echoview
 
+#### echoview_output_GPS_resample.csv
+Example of specifying a 10-s interval. The columns "site", "series", "transect", "tr_num", and "Comment" were added after resampling.
+
