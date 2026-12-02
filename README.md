@@ -1,7 +1,7 @@
 # Acoustic Survey Metadata - Event Log
 The event log is a file that hosts survey-level metadata for an acoustic survey. It contains dates, time, latitudes, longitudes, and event descriptors, e.g., where, why, what of activities during the survey. An event log can be created in different ways. Ideally, the event log is created while the survey is underway. In this case, the event log is populated as events occur, errors can be corrected in near real time, and the final audit can occur shortly after the survey. In other cases, the event log must be generated from scratch. This can be a much more time-intensive effort and should be avoided as much as possible.  
 - [Create an Event Log](#Create-an-Event-Log)
-- [Integrate GIS Information](#Integrate-Spatial-(GIS)-Data)
+- [Integrate GIS Information](#Integrate-GIS-Data)
 - [Audit an Event Log](#Audit-an-Event-Log)
 
 ## Create an Event Log
@@ -58,7 +58,7 @@ Now comes the hard part - assigning events to lines in the GPS file. This can be
 - [echoview_output_GPS_resample.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS_resample.csv) is a snippit of an example of a GPS output at 10-s intervals.
 - [example_eventlog.csv](https://github.com/jmjech/event_log/blob/main/docs/example_eventlog.csv) is an example event log file from a survey in southern New England using the DriX 18 uncrewed surface vehicle (USV). This is the base event log file.
 
-## Integrate Spatial (GIS) Data
+## Integrate GIS Data
 The base event log file can be used for a number of different purposes. The main function is that it provides synchronized date, time, GPS, and events. Using the GPS information, the event log can be merged with other geospatial data to provide more context and/or connections to other geospatial data.  
 
 For surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features. These files include: TBD. We need to get organized on GIS locations.
