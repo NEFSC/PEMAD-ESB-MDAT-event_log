@@ -51,4 +51,13 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
 #### Set Time Interval
 After you have the full set of GPS data, you may want to cull the number of data points because the file is too large or you would like to specify a time interval. The Python program [Cull-GPS-Lines.py](https://github.com/jmjech/event_log/blob/main/src/Cull-GPS-Lines.py) is an example of an program that will select GPS data based on a time interval. It is hard coded for the Echoview GPS output and you need to modify the variable "tint" for your time interval.
 
+#### Assign Event to GPS Data
+Now comes the hard part - assigning events to lines in the GPS file. This can be incredibly tedious when done by hand, so it is beneficial to develop an automated/semi-automated way to do this. There are probably many ways to do this by hand, but we have opened the GPS data file in [QGIS](https://www.qgis.org/) and laboriously selected GPS lines at the beginning and end of each event. After all events have been identified, the remaining lines can be deleted for the event log file - i.e., it is best to copy the original GPS data file to a new file that is aptly named as the event log file. An example set of files exemplify this process:
+- [echoview_output_GPS.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS.csv) is a snippit (less than 1 minute) of an example file of GPS output from Echoview. In this case, the output is at 100 Hz.
+- [echoview_output_GPS_resample.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS_resample.csv) is a snippit of an example of a GPS output at 10-s intervals.
+- [example_eventlog.csv](https://github.com/jmjech/event_log/blob/main/docs/example_eventlog.csv) is an example event log file from a survey in southern New England using the DriX 18 uncrewed surface vehicle (USV).
+- [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from the survey which includes merging events with BOEM spatial GIS shapefiles.
+
+
+
 ## Audit an Event Log
