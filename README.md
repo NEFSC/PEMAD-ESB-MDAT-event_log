@@ -70,16 +70,16 @@ We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles 
 BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S.  
 
 To get a URL for accessing data via a REST API: 
-- Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
-- From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
-- Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
- - Offshore Wind Turbines
-  - Click on "Offshore Wind Turbines"
-  - On the right click on "Information"
-  - Under "Source Layer", click on "Offshore Wind Turbines"
-  - In the URL text box, click on the copy icon <img src="images/URL_icon.png" width="25" height="25"> to get the URL.
-  - You can use the URL in QGIS to add a layer.
-  - [Offshore Wind Turbines URL](https://coast.noaa.gov/arcgis/rest/services/Hosted/OffshoreWindTurbines/FeatureServer/0)
+ - Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
+ - From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
+ - Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
+  - Offshore Wind Turbines
+    - Click on "Offshore Wind Turbines"
+    - On the right click on "Information"
+    - Under "Source Layer", click on "Offshore Wind Turbines"
+    - In the URL text box, click on the copy icon <img src="images/URL_icon.png" width="25" height="25"> to get the URL.
+    - You can use the URL in QGIS to add a layer.
+    - [Offshore Wind Turbines URL](https://coast.noaa.gov/arcgis/rest/services/Hosted/OffshoreWindTurbines/FeatureServer/0)
  - Offshore Wind Energy Lease Outlines
    - Click on "Offshore Wind Energy Lease Outlines"
    - follow the steps outlined in offshore wind turbines to get the URL for the lease outlines.
