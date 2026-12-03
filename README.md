@@ -108,6 +108,9 @@ To download data:
   - click on the highlighted text and
   - on the left will be a "Download" button.
 
+**Special Considerations**
+The Python package [GeoPandas](https://geopandas.org/) had difficulty reading the "OCS Block Polygons - 2nd Division" and "OCS Aliquot 16th Polygons - 3rd Division" shapefiles downloaded directly from BOEM. We needed to import them into QGIS and then export to new shapefiles. In this case, we filtered the data (using the "Query Builder" in the "Source" tab of the properties) so that the new shapefiles had only the polygons in southern New England and New England. This greatly reduced the size of the aliquot file.   
+
 As an example, after integrating GIS data, we have a final event log
 - [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from a survey of offshore energy areas using a DriX USV which includes merging events with BOEM spatial GIS shapefiles.
 
