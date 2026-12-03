@@ -61,21 +61,26 @@ Now comes the hard part - assigning events to lines in the GPS file. This can be
 ## Integrate GIS Data
 The base event log file can be used for a number of different purposes. The main function is that it provides synchronized date, time, GPS, and events. Using the GPS information, the event log can be merged with other geospatial data to provide more context and/or connections to other geospatial data.  
 
-For surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features. **These files include: TBD. We need to get organized on GIS locations.**
-
-As an example, after integrating GIS data, we have a final event log
-- [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from a survey of offshore energy areas using a DriX USV which includes merging events with BOEM spatial GIS shapefiles.
+For surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features.
 
 ### GIS Files
 We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles are a ubiquitous format that can be read by most any spatial software, such as ArcGIS, QGIS, Geopandas in Python, etc. There are a number of different ways to access and store GIS files, including local file storage, cloud storage (e.g., GCP, GitHub), and via URL (e.g., ArcGIS REST API). Here we provide information on the commonly used shapefiles by us.  
 
 #### BOEM Shapefiles
-BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S. From the Marine Cadastre site, click on "National Viewer". I click "cancel" to log in. From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0) and then click on the "layers" icon on the left.   and Shapefiles that we use are:
+BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S. From the Marine Cadastre site, click on "National Viewer". I click "cancel" to log in. From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0) and then click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
+- Offshore Wind Turbines
+  - Click on "Offshore Wind Turbines"
+  - On the right click on "Information"
+  - Under "Source Layer", click on "Offshore Wind Turbines"
+  - In the URL text box, click on the copy icon to get the URL.
+- Offshore Wind Energy Lease Outlines
 - Offshore lease areas
   - BOEM 
 - Protractions
 - Blocks
 - Aliquots
-- Wind Turbines
+
+As an example, after integrating GIS data, we have a final event log
+- [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from a survey of offshore energy areas using a DriX USV which includes merging events with BOEM spatial GIS shapefiles.
 
 ## Audit an Event Log
