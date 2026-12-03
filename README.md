@@ -67,18 +67,46 @@ For surveys conducted by the NEFSC in offshore energy development areas, we have
 We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles are a ubiquitous format that can be read by most any spatial software, such as ArcGIS, QGIS, Geopandas in Python, etc. There are a number of different ways to access and store GIS files, including local file storage, cloud storage (e.g., GCP, GitHub), and via URL (e.g., ArcGIS REST API). Here we provide information on the commonly used shapefiles by us.  
 
 #### BOEM Shapefiles
-BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S. From the Marine Cadastre site, click on "National Viewer". I click "cancel" to log in. From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0) and then click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
-- Offshore Wind Turbines
+BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S.  
+
+To get a URL for accessing data via a REST API: 
+- Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
+- From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
+- Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
+ - Offshore Wind Turbines
   - Click on "Offshore Wind Turbines"
   - On the right click on "Information"
   - Under "Source Layer", click on "Offshore Wind Turbines"
-  - In the URL text box, click on the copy icon to get the URL.
-- Offshore Wind Energy Lease Outlines
-- Offshore lease areas
-  - BOEM 
-- Protractions
-- Blocks
-- Aliquots
+  - In the URL text box, click on the copy icon <img src="images/URL_icon.png" width="25" height="25"> to get the URL.
+  - You can use the URL in QGIS to add a layer (see section Y).
+ - Offshore Wind Energy Lease Outlines
+   - Click on "Offshore Wind Energy Lease Outlines"
+   - follow the steps outlined in offshore wind turbines to get the URL for the lease outlines.
+- Under "Boundaries" are:
+ - Protractions: "OCS Protraction Polygons - 1st Division"
+   - follow the steps outlined for offshore wind turbines to get the URL for the protractions
+ - Blocks: "OCS Block Polygons - 2nd Division"
+   - follow the steps outlined for offshore to get the URL for the blocks
+ - Aliquots: TBD
+
+To download data:
+- Click on "All Content" just below the "Search Content" field
+- You can filter by "Bureau of Ocean Energy Management (BOEM) (13)" and "Bureau of Ocean Energy Management (1)" to find:
+  - "OCS Block Polygons - 2nd Division"
+    - click on the highlighted text and
+    - on the left will be a "Download" button.
+  - "OCS Protraction Polygons - 1st Division"
+    - click on the highlighted text and
+    - on the left will be a "Download" button.
+  - "OCS Aliquot 16th Polygons - 3rd Division"
+    - click on the highlighted text and
+    - on the left will be a "Download" button.
+  - "Offshore Wind Lease Outlines"
+    - click on the highlighted text and
+    - on the left will be a "Download" button.
+- For the offshore wind turbine locations, you can filter by "NOAA GeoPlatforms" or search for "Offshore Wind Turbines"
+  - click on the highlighted text and
+  - on the left will be a "Download" button.
 
 As an example, after integrating GIS data, we have a final event log
 - [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from a survey of offshore energy areas using a DriX USV which includes merging events with BOEM spatial GIS shapefiles.
