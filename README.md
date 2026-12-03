@@ -108,6 +108,16 @@ To download data:
   - click on the highlighted text and
   - on the left will be a "Download" button.
 
+#### MA and RI State Waters
+The BOEM cadastre only account for Federal waters, i.e., beyond 12 nmi from shore, so we needed shapefiles for Massachusetts and Rhode Island waters.
+- Massachusetts State Waters
+  - We used the [Massachusetts Ocean Sanctuaries](https://www.arcgis.com/home/item.html?id=38564bf4d7314f37964b9d41be658e30#overview) as a proxy for state waters
+  - [URL](https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Massachusetts_Ocean_Sanctuaries/FeatureServer)
+- Rhode Island State Waters
+  - We used the [Rhode Island Water Use Categories](https://www.rigis.org/datasets/edc::water-use-categories/about) as a proxy for state waters
+  - [URL](https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/HYDRO_Water_Use_Categories/FeatureServer/0/query?outFields=*&where=1%3D1)
+
+
 **Special Considerations**
 The Python package [GeoPandas](https://geopandas.org/) had difficulty reading the "OCS Block Polygons - 2nd Division" and "OCS Aliquot 16th Polygons - 3rd Division" shapefiles downloaded directly from BOEM. We needed to import them into QGIS and then export to new shapefiles. In this case, we filtered the data (using the "Query Builder" in the "Source" tab of the properties) so that the new shapefiles had only the polygons in southern New England and New England. This greatly reduced the size of the aliquot file.   
 
