@@ -79,18 +79,18 @@ To get a URL for accessing data via a REST API:
   - Under "Source Layer", click on "Offshore Wind Turbines"
   - In the URL text box, click on the copy icon <img src="images/URL_icon.png" width="25" height="25"> to get the URL.
   - You can use the URL in QGIS to add a layer.
-  - [URL](https://coast.noaa.gov/arcgis/rest/services/Hosted/OffshoreWindTurbines/FeatureServer/0)
+  - [Offshore Wind Turbines URL](https://coast.noaa.gov/arcgis/rest/services/Hosted/OffshoreWindTurbines/FeatureServer/0)
  - Offshore Wind Energy Lease Outlines
    - Click on "Offshore Wind Energy Lease Outlines"
    - follow the steps outlined in offshore wind turbines to get the URL for the lease outlines.
-   - [URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8)
+   - [Offshore Wind Energy Lease Outlines URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Wind_Lease_Boundaries__BOEM_/FeatureServer/8)
 - Under "Boundaries" are:
  - Protractions: "OCS Protraction Polygons - 1st Division"
    - follow the steps outlined for offshore wind turbines to get the URL for the protractions
-   - [URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Protraction_Polygons___1st_Division/FeatureServer/11)
+   - [Protractions URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Protraction_Polygons___1st_Division/FeatureServer/11)
  - Blocks: "OCS Block Polygons - 2nd Division"
    - follow the steps outlined for offshore to get the URL for the blocks
-   - [URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Block_Polygons___2nd_Division/FeatureServer/7)
+   - [Blocks URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Block_Polygons___2nd_Division/FeatureServer/7)
  - Aliquots: TBD
    - TBD
 
