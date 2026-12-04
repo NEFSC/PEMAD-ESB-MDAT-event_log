@@ -75,6 +75,8 @@ To get a URL for accessing data via a RESTful API:
 
 **Sometimes the URL has a trailing "0". It seems you must remove this from the URL for it to work**  
 
+**Clicking directly on the "...URL" link will take you to the API site. If you want to copy the URL, right click on the link and copy the link address. You can then use this link in your GIS software**  
+
 - Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
 - From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
 - Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
