@@ -104,21 +104,26 @@ To download data:
 - Navigate to the main [marine cadastre](https://hub.marinecadastre.gov/) site. 
 - Click on "All Content" just below the "Search Content" field
 - You can filter by "Bureau of Ocean Energy Management (BOEM) (13)" and "Bureau of Ocean Energy Management (1)" to find:
-  - "OCS Block Polygons - 2nd Division"
-    - click on the highlighted text and
-    - on the left will be a "Download" button.
   - "OCS Protraction Polygons - 1st Division"
     - click on the highlighted text and
     - on the left will be a "Download" button.
+    - [download URL](https://hub.marinecadastre.gov/datasets/db04973405494cf18acb3135ab6b3326/explore?location=0.596015%2C0.000000%2C1.00)
+  - "OCS Block Polygons - 2nd Division"
+    - click on the highlighted text and
+    - on the left will be a "Download" button.
+    - [download URL](https://hub.marinecadastre.gov/datasets/06f9eddec8a44de7aa79869b5ebc62eb/explore?location=0.596015%2C0.000000%2C1.00)
   - "OCS Aliquot 16th Polygons - 3rd Division"
     - click on the highlighted text and
     - on the left will be a "Download" button.
+    - [download URL](https://hub.marinecadastre.gov/datasets/1bea5e2e6b184e37846a0bd6eba6dd47/explore?location=15.475291%2C-10.297203%2C1)
   - "Offshore Wind Lease Outlines"
     - click on the highlighted text and
     - on the left will be a "Download" button.
+    - [download URL](https://hub.marinecadastre.gov/datasets/709831444a234968966667d84bcc0357/explore?location=36.184711%2C-96.692134%2C4)
 - For the offshore wind turbine locations, you can filter by "NOAA GeoPlatforms" or search for "Offshore Wind Turbines"
   - click on the highlighted text and
   - on the left will be a "Download" button.
+  - [download URL](https://hub.marinecadastre.gov/datasets/f39813f704d04702a7035492fba6e9ca/explore?location=39.000000%2C-73.250000%2C7)
 
 #### MA and RI State Waters
 The BOEM cadastre only accounts for Federal waters, i.e., beyond 12 nmi from shore, so we needed shapefiles for Massachusetts and Rhode Island waters.
