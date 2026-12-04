@@ -1,5 +1,7 @@
 # Acoustic Survey Metadata - Event Log
-The event log is a file that hosts survey-level metadata for an acoustic survey. It contains dates, time, latitudes, longitudes, and event descriptors, e.g., where, why, what of activities during the survey. An event log can be created in different ways. Ideally, the event log is created while the survey is underway. In this case, the event log is populated as events occur, errors can be corrected in near real time, and the final audit can occur shortly after the survey. In other cases, the event log must be generated from scratch. This can be a much more time-intensive effort and should be avoided as much as possible.  
+The event log is a file that hosts survey-level metadata for an acoustic survey. It contains the begin and end dates, times, latitudes, longitudes, and event descriptors, e.g., where, why, what of activities during the survey. Using the event log, one can find the beginning and ending time of an event, e.g., a transect, and use those to select other data that are time synchronized. For example, if you want the data along a specific transect, you can query the event log for the beginning and ending times for that transect and then select EK80 data that correspond to that transect. Depending on how you set up your event log, you may have a code for a transect or set of transects associated with a geographic feature or a structure, such as a wind turbine. In this case, you can use the event log to select data associated with that feature.  
+
+An event log can be created in different ways. Ideally, the event log is created while the survey is underway. In this case, the event log is populated as events occur, errors can be corrected in near real time, and the final audit can occur shortly after the survey. In other cases, the event log must be generated from scratch. This can be a much more time-intensive effort and should be avoided as much as possible.  
 - [Create an Event Log](#Create-an-Event-Log)
 - [Integrate GIS Information](#Integrate-GIS-Data)
 - [Audit an Event Log](#Audit-an-Event-Log)
@@ -16,13 +18,13 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
 - Echoview
   - If Echoview is used as standard software to post-process active acoustic data, then it is a convenient way to extract GPS data. In our case, we use the scripting capability (using Python programs) of Echoview to extract GPS data from multiple files.
     - Create an EV file
-      - Typically you would have created EV files as a normal step in your post-processing pipeline. If you haven't created on yet, you can open Echoview, add files, and save a temporary EV file.
+      - Typically you would have created EV files as a normal step in your post-processing pipeline. If you haven't created one, you can open Echoview, add files, and save a temporary EV file.
     - Edit the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) to modify the parameter values
       - "svechogram" is the echogram variable from which to get the GPS data
       - "fnext" is the file name extension for the output file
       - "fnpre" is the file name prefix for the output file
       - "odname" is the output directory name. **It is hard coded to be a sub-folder/directory relative to the EV files!**
-      - TBD - allow for different directory
+      - TBD - allow for a different output directory
     - Run the Python program [EvCOM_ExportGPS.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM_ExportGPS.py) (you must have [EvCOM.py](https://github.com/nmfs-ost/AA-SI_Echoview/blob/main/src/EvCOM.py) available as it has the utility functions)
       - This program instantiates Echoview's COM scripting (you will see Echoview open), opens a dialog box to select EV files, and extracts the GPS data from the selected variable.
       - **You must have the scripting module licensed and available**
@@ -43,36 +45,36 @@ The GPS data can be extracted from EK80 data using Echoview, Python, Matlab, or 
               flw.write(f.read_text())
       ```   
 - Python
-  - TBD
+  - You can use Echopype to extract the GPS data. TBD
 - Matlab
   - TBD
 - R
   - TBD
 
 #### Set Time Interval
-After you have the full set of GPS data, you may want to cull the number of data points because the file is too large or you would like to specify a time interval. The Python program [Cull-GPS-Lines.py](https://github.com/jmjech/event_log/blob/main/src/Cull-GPS-Lines.py) is an example of an program that will select GPS data based on a time interval. It is hard coded for the Echoview GPS output and you need to modify the variable "tint" for your time interval.
+After you have the full set of GPS data, you may want to cull the number of data points because the file can be quite large or you would like to specify a time interval. The Python program [Cull-GPS-Lines.py](https://github.com/jmjech/event_log/blob/main/src/Cull-GPS-Lines.py) is an example of an program that will select GPS data based on a time interval. It is hard coded for the Echoview GPS output and you need to modify the variable "tint" for your time interval.
 
-#### Assign Event to GPS Data
-Now comes the hard part - assigning events to lines in the GPS file. This can be incredibly tedious when done by hand, so it is beneficial to develop an automated/semi-automated way to do this. There are probably many ways to do this by hand, but we have opened the GPS data file in [QGIS](https://www.qgis.org/) and laboriously selected GPS lines at the beginning and end of each event. After all events have been identified, the remaining lines can be deleted for the event log file - i.e., it is best to copy the original GPS data file to a new file that is aptly named as the event log file. An example set of files exemplify this process:
+#### Assign Events to GPS Data
+Now comes the hard part - assigning events to the GPS data. This can be incredibly tedious when done by hand, so it is beneficial to develop an automated/semi-automated way to do this. There are probably many ways to do this by hand, but we have opened the GPS data file in [QGIS](https://www.qgis.org/) and laboriously selected GPS data points (i.e., lines in the GPS file) at the beginning and end of each event. After all events have been identified, the remaining lines can be deleted for the event-log file - i.e., it is best to copy the original GPS data file to a new file that is aptly named as the event log file. An example set of files exemplify this process:
 - [echoview_output_GPS.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS.csv) is a snippit (less than 1 minute) of an example file of GPS output from Echoview. In this case, the output is at 100 Hz.
-- [echoview_output_GPS_resample.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS_resample.csv) is a snippit of an example of a GPS output at 10-s intervals.
+- [echoview_output_GPS_resample.csv](https://github.com/jmjech/event_log/blob/main/docs/echoview_output_GPS_resample.csv) is a snippit of an example of a GPS output at 10-second intervals.
 - [example_eventlog.csv](https://github.com/jmjech/event_log/blob/main/docs/example_eventlog.csv) is an example event log file from a survey in southern New England using the DriX 18 uncrewed surface vehicle (USV). This is the base event log file and is the culmination of assigning events to GPS data.
 
 ## Integrate GIS Data
-The base event log file can be used for a number of different purposes. The main function is that it provides synchronized date, time, GPS, and events. Using the GPS information, the event log can be merged with other geospatial data to provide more context and/or connections to other geospatial data.  
+The base event-log file can be used for a number of different purposes. The main function is that it provides synchronized date, time, GPS, and events. Using the GPS information, the event log can be merged with other geospatial data to provide more context and/or connections to other geospatial data.  
 
-For surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features.
+As an example, for surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features associated with offshore energy development.
 
 ### GIS Files
-We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles are a ubiquitous format that can be read by most any spatial software, such as ArcGIS, QGIS, Geopandas in Python, etc. There are a number of different ways to access and store GIS files, including local file storage, cloud storage (e.g., GCP, GitHub), and via URL (e.g., ArcGIS REST API). Here we provide information on the commonly used shapefiles by us.  
+We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles are a ubiquitous format that can be read by most any spatial software, such as ArcGIS, QGIS, Geopandas in Python, etc. There are a number of different ways to access and store GIS files, including local file storage, cloud storage (e.g., GCP, GitHub), and via URL (e.g., ArcGIS REST API). Here we provide information on our commonly used shapefiles.  
 
 #### BOEM Shapefiles
 BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S.  
 
-To get a URL for accessing data via a REST API: 
- - Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
- - From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
- - Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
+To get a URL for accessing data via a RESTful API: 
+- Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
+- From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
+- Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
   - Offshore Wind Turbines
     - Click on "Offshore Wind Turbines"
     - On the right click on "Information"
@@ -91,10 +93,10 @@ To get a URL for accessing data via a REST API:
  - Blocks: "OCS Block Polygons - 2nd Division"
    - follow the steps outlined for offshore to get the URL for the blocks
    - [Blocks URL](https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Block_Polygons___2nd_Division/FeatureServer/7)
- - Aliquots: TBD
-   - TBD
+ - Aliquots: It does not appear the aliquots can obtained here. See the download section to get the aliquot data.
 
 To download data:
+- Navigate to the main [marine cadastre](https://hub.marinecadastre.gov/) site. 
 - Click on "All Content" just below the "Search Content" field
 - You can filter by "Bureau of Ocean Energy Management (BOEM) (13)" and "Bureau of Ocean Energy Management (1)" to find:
   - "OCS Block Polygons - 2nd Division"
@@ -114,13 +116,13 @@ To download data:
   - on the left will be a "Download" button.
 
 #### MA and RI State Waters
-The BOEM cadastre only account for Federal waters, i.e., beyond 12 nmi from shore, so we needed shapefiles for Massachusetts and Rhode Island waters.
+The BOEM cadastre only accounts for Federal waters, i.e., beyond 12 nmi from shore, so we needed shapefiles for Massachusetts and Rhode Island waters.
 - Massachusetts State Waters
   - We used the [Massachusetts Ocean Sanctuaries](https://www.arcgis.com/home/item.html?id=38564bf4d7314f37964b9d41be658e30#overview) as a proxy for state waters
-  - [URL](https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Massachusetts_Ocean_Sanctuaries/FeatureServer)
+  - [MA State Waters URL](https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Massachusetts_Ocean_Sanctuaries/FeatureServer)
 - Rhode Island State Waters
   - We used the [Rhode Island Water Use Categories](https://www.rigis.org/datasets/edc::water-use-categories/about) as a proxy for state waters
-  - [URL](https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/HYDRO_Water_Use_Categories/FeatureServer/0/query?outFields=*&where=1%3D1)
+  - [RI State Waters URL](https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/HYDRO_Water_Use_Categories/FeatureServer/0/query?outFields=*&where=1%3D1)
 
 
 **Special Considerations**
