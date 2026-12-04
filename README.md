@@ -4,7 +4,7 @@ The event log is a file that hosts survey-level metadata for an acoustic survey.
 An event log can be created in different ways. Ideally, the event log is created while the survey is underway. In this case, the event log is populated as events occur, errors can be corrected in near real time, and the final audit can occur shortly after the survey. In other cases, the event log must be generated from scratch. This can be a much more time-intensive effort and should be avoided as much as possible.  
 - [Create an Event Log](#Create-an-Event-Log)
 - [Integrate GIS Information](#Integrate-GIS-Data)
-- [Audit an Event Log](#Audit-an-Event-Log)
+- [Final Event Log](#Final-Event-Log)
 
 ## Create an Event Log
 ### During a survey
@@ -63,7 +63,10 @@ Now comes the hard part - assigning events to the GPS data. This can be incredib
 ## Integrate GIS Data
 The base event-log file can be used for a number of different purposes. The main function is that it provides synchronized date, time, GPS, and events. Using the GPS information, the event log can be merged with other geospatial data to provide more context and/or connections to other geospatial data.  
 
-As an example, for surveys conducted by the NEFSC in offshore energy development areas, we have integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features associated with offshore energy development.
+As an example, for surveys conducted by the NEFSC in offshore energy development areas, we integrated geospatial information collated by the Bureau of Ocean Energy Management (BOEM) (also known as the Marine Minerals Administration (MMA)). These include [marine cadastre](https://www.boem.gov/oil-gas-energy/mapping-and-data/marinecadastregov/marinecadastregov) data that can be used to identify geographic areas for the events. We use the BOEM GIS information as a standard reference to geographic areas and features associated with offshore energy development.
+
+### Python Program to Merge GIS Data
+We developed a [Python program](https://github.com/jmjech/event_log/blob/main/src/match_eventlog_to_shapefiles.py) to merge the base event-log file with other geospatial, e.g., GIS shapefiles, data. This program is hard coded for the BOEM shapefiles [BOEM Shapefiles](#BOEM-Shapefiles) below. Also note that some of the BOEM shapefiles were not readable by the Python package [GeoPandas](https://geopandas.org/) and we needed to import to QGIS and export to a new shapefile. 
 
 ### GIS Files
 We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles are a ubiquitous format that can be read by most any spatial software, such as ArcGIS, QGIS, Geopandas in Python, etc. There are a number of different ways to access and store GIS files, including local file storage, cloud storage (e.g., GCP, GitHub), and via URL (e.g., ArcGIS REST API). Here we provide information on our commonly used shapefiles.  
@@ -138,7 +141,8 @@ The BOEM cadastre only accounts for Federal waters, i.e., beyond 12 nmi from sho
 **Special Considerations**
 The Python package [GeoPandas](https://geopandas.org/) had difficulty reading the "OCS Block Polygons - 2nd Division" and "OCS Aliquot 16th Polygons - 3rd Division" shapefiles downloaded directly from BOEM. We needed to import them into QGIS and then export to new shapefiles. In this case, we filtered the data (using the "Query Builder" in the "Source" tab of the properties) so that the new shapefiles had only the polygons in southern New England and New England. This greatly reduced the size of the aliquot file.   
 
+## Final Event Log
 As an example, after integrating GIS data, we have a final event log
 - [DX202301_eventlog_BOEM.csv](https://github.com/jmjech/event_log/blob/main/docs/DX202301_eventlog_BOEM.csv) is the final event log file from a survey of offshore energy areas using a DriX USV which includes merging events with BOEM spatial GIS shapefiles.
 
-## Audit an Event Log
+
