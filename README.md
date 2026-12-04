@@ -71,7 +71,10 @@ We typically use GIS shapefiles to visualize and merge spatial data. Shapefiles 
 #### BOEM Shapefiles
 BOEM is responsible for managing offshore energy leases in the United States and has developed a spatial planning scheme with associated shapefiles. The [marine cadastre](https://hub.marinecadastre.gov/) website provides access to the spatial data for offshore wind areas in the U.S.  
 
-To get a URL for accessing data via a RESTful API: 
+To get a URL for accessing data via a RESTful API:  
+
+**Sometimes the URL has a trailing "0". It seems you must remove this from the URL for it to work**  
+
 - Click on "National Viewer" in the Marine Cadastre site. I click "cancel" to log in.
 - From there, you will be routed to [NOAA's ArcGIS maps site](noaa.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d2ed214322c4130a034c691a9c462b0).
 - Click on the "layers" icon on the left <img src="images/layer_icon.png" width="25" height="25">. Under "Ocean Uses" are:
